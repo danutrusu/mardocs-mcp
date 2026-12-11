@@ -2,35 +2,50 @@
 
 Generate PDFs in Claude Code, Cursor, Windsurf and other stdio MCP clients. Markdown or HTML in, temporary PDF download link out.
 
-Get a free API key at [mardocs.co/dashboard#keys](https://mardocs.co/dashboard#keys). Free includes 50 successful PDFs/month, no card. Node.js 22+ required.
+Get a free API key at [mardocs.co/dashboard#keys](https://mardocs.co/dashboard#keys). Free includes 50 successful PDFs/month, no card.
 
-## Connect
+## Hosted MCP (recommended)
 
-Add to your client's MCP configuration:
+Connect directly to **https://mardocs.co/mcp** using MCP Streamable HTTP. No local installation is required.
+
+```json
+{
+  "mcpServers": {
+    "mardocs": {
+      "url": "https://mardocs.co/mcp",
+      "headers": { "Authorization": "Bearer YOUR_API_KEY" }
+    }
+  }
+}
+```
+
+Claude Code (set `MARDOCS_API_KEY` in your environment first):
+
+```sh
+claude mcp add --transport http mardocs https://mardocs.co/mcp --header "Authorization: Bearer $MARDOCS_API_KEY"
+```
+
+The hosted server uses your existing mardocs API key, account limits and credits. [Setup guide](https://mardocs.co/integrations/mcp).
+
+## Local stdio server (optional)
+
+For clients that launch tools locally, use this repository's stdio server. Node.js 22+ is required for this option.
 
 ```json
 {
   "mcpServers": {
     "mardocs": {
       "command": "npx",
-      "args": ["-y", "mardocs-mcp"],
+      "args": ["-y", "github:danutrusu/mardocs-mcp"],
       "env": { "MARDOCS_API_KEY": "YOUR_API_KEY" }
     }
   }
 }
 ```
 
-Claude Desktop: `claude_desktop_config.json`. Cursor: `.cursor/mcp.json`. Windsurf: `~/.codeium/windsurf/mcp_config.json`.
-
-Claude Code (export `MARDOCS_API_KEY` first so the secret is not in shell history):
-
-```sh
-claude mcp add mardocs --env MARDOCS_API_KEY="$MARDOCS_API_KEY" -- npx -y mardocs-mcp
-```
+The command installs from this public repository. npm publication is separate; the hosted URL above works without npm or Node.js on your computer.
 
 Ask: “Use mardocs to turn this report into a PDF with a cover and table of contents.”
-
-To install directly from the public source before the npm release, replace the args with `["-y", "github:danutrusu/mardocs-mcp"]`. This runs the same stdio server.
 
 ## Tool: render_pdf
 
