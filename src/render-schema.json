@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "format": {
+      "default": "pdf",
+      "type": "string",
+      "const": "pdf"
+    },
+    "markdown": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500000
+    },
+    "html": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500000
+    },
+    "cover": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "subtitle": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "eyebrow": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "author": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 80
+        }
+      },
+      "additionalProperties": false
+    },
+    "toc": {
+      "default": false,
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "title": {
+              "default": "Contents",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "depth": {
+              "default": 2,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3
+            }
+          },
+          "required": [
+            "title",
+            "depth"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "layout": {
+      "default": false,
+      "type": "boolean"
+    },
+    "theme": {
+      "default": "executive",
+      "type": "string",
+      "enum": [
+        "executive",
+        "minimal",
+        "modern",
+        "proposal",
+        "classic",
+        "academic",
+        "creative",
+        "technical"
+      ]
+    },
+    "font": {
+      "default": "auto",
+      "type": "string",
+      "enum": [
+        "auto",
+        "inter",
+        "source-serif",
+        "lato",
+        "lora",
+        "noto-sans",
+        "jetbrains-mono"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "language": {
+      "default": "en",
+      "type": "string",
+      "maxLength": 35,
+      "pattern": "^[a-zA-Z]{2,3}(?:-[a-zA-Z0-9]{2,8})*$"
+    },
+    "filename": {
+      "default": "document.pdf",
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,99}(?:\\.pdf)?$"
+    },
+    "page": {
+      "default": {
+        "size": "A4",
+        "landscape": false
+      },
+      "type": "object",
+      "properties": {
+        "size": {
+          "default": "A4",
+          "type": "string",
+          "enum": [
+            "A4",
+            "Letter"
+          ]
+        },
+        "landscape": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "size",
+        "landscape"
+      ],
+      "additionalProperties": false
+    },
+    "brand": {
+      "default": {
+        "primary_color": "#24483e",
+        "footer_text": "",
+        "page_numbers": true
+      },
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "logo_url": {
+          "type": "string",
+          "maxLength": 2048,
+          "format": "uri"
+        },
+        "primary_color": {
+          "default": "#24483e",
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "footer_text": {
+          "default": "",
+          "type": "string",
+          "maxLength": 160
+        },
+        "page_numbers": {
+          "default": true,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "primary_color",
+        "footer_text",
+        "page_numbers"
+      ],
+      "additionalProperties": false
+    },
+    "response": {
+      "default": "url",
+      "type": "string",
+      "const": "url"
+    }
+  },
+  "required": [
+    "format",
+    "toc",
+    "layout",
+    "theme",
+    "font",
+    "language",
+    "filename",
+    "page",
+    "brand",
+    "response"
+  ],
+  "additionalProperties": false
+}

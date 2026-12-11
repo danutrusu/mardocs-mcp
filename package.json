@@ -1,0 +1,46 @@
+{
+  "name": "mardocs-mcp",
+  "version": "0.1.0",
+  "description": "Generate branded PDFs from Markdown or HTML in Claude, Cursor and other MCP clients.",
+  "type": "module",
+  "bin": {
+    "mardocs-mcp": "src/cli.js"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "prepublishOnly": "npm test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.5.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.5.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/danutrusu/mardocs-mcp.git"
+  },
+  "homepage": "https://mardocs.co/agents",
+  "bugs": {
+    "url": "https://github.com/danutrusu/mardocs-mcp/issues"
+  },
+  "author": "mardocs <dan@xdrxlabs.com>",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "pdf",
+    "markdown",
+    "html",
+    "ai-agents",
+    "mermaid"
+  ]
+}
