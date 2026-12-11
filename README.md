@@ -30,6 +30,8 @@ claude mcp add mardocs --env MARDOCS_API_KEY="$MARDOCS_API_KEY" -- npx -y mardoc
 
 Ask: “Use mardocs to turn this report into a PDF with a cover and table of contents.”
 
+To install directly from the public source before the npm release, replace the args with `["-y", "github:danutrusu/mardocs-mcp"]`. This runs the same stdio server.
+
 ## Tool: render_pdf
 
 Pass exactly one of `markdown` or `html`. Supports all 8 themes, 6 font families, brand name/logo/color/footer, page size/orientation, language, cover, table of contents and layout telemetry. Charts and Mermaid go in Markdown fenced blocks. The API sanitizes HTML and fetches supported HTTPS raster images safely; it does not browse URLs or execute JavaScript.
